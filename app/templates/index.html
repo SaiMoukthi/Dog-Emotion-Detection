@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Emotion Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="eyebrow-row">
+      <span class="eyebrow">DOG EMOTION READER</span>
+      <span class="eyebrow-sub">upload a photo · read the mood</span>
+    </header>
+
+    <h1 class="headline">What is your dog<br><span class="headline-accent">really</span> feeling?</h1>
+
+    <div class="legend" aria-label="The four emotions this reads">
+      <div class="legend-chip" data-mood="happy"><span class="dot"></span>happy</div>
+      <div class="legend-chip" data-mood="relaxed"><span class="dot"></span>relaxed</div>
+      <div class="legend-chip" data-mood="sad"><span class="dot"></span>sad</div>
+      <div class="legend-chip" data-mood="angry"><span class="dot"></span>angry</div>
+    </div>
+
+    <main class="card">
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp" hidden>
+        <svg class="paw" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="42" rx="16" ry="13"/>
+          <ellipse cx="14" cy="24" rx="6.5" ry="8"/>
+          <ellipse cx="28" cy="15" rx="6.5" ry="8.5"/>
+          <ellipse cx="44" cy="15" rx="6.5" ry="8.5"/>
+          <ellipse cx="54" cy="26" rx="6" ry="7.5"/>
+        </svg>
+        <p class="dropzone-title">Drop a dog photo here</p>
+        <p class="dropzone-sub">or click to browse &middot; PNG, JPG, WEBP</p>
+      </div>
+
+      <div id="previewWrap" class="preview-wrap hidden">
+        <img id="previewImg" class="preview-img" alt="Uploaded dog photo">
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="Remove photo">&times;</button>
+      </div>
+
+      <button id="analyzeBtn" class="analyze-btn hidden" type="button">Read the mood</button>
+
+      <div id="loading" class="loading hidden">
+        <div class="loading-paw">🐾</div>
+        <span>sniffing out the mood&hellip;</span>
+      </div>
+
+      <div id="errorBox" class="error-box hidden"></div>
+
+      <section id="resultSection" class="result-section hidden">
+
+        <div class="result-headline">
+          <span id="resultEmoji" class="result-emoji"></span>
+          <div>
+            <div class="result-label">this dog looks</div>
+            <div id="resultMood" class="result-mood"></div>
+          </div>
+          <div class="result-confidence">
+            <span id="resultConfidence" class="confidence-value"></span>
+            <span class="confidence-label">confidence</span>
+          </div>
+        </div>
+
+        <div class="meter" id="meter" aria-label="Mood confidence breakdown">
+          <!-- bars injected by JS -->
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>MobileNetV2 transfer learning &middot; 4-class classifier</span>
+    </footer>
+
+  </div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

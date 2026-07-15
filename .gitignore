@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Dataset (large; run scripts/download_dataset.sh to fetch it locally)
+dataset/train/*/*.jpg
+dataset/train/*/*.jpeg
+dataset/train/*/*.png
+dataset/test/*/*.jpg
+dataset/test/*/*.jpeg
+dataset/test/*/*.png
+
+# Uploaded images from the running web app (user data, not project code)
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# OS/editor cruft
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
